@@ -1,3 +1,13 @@
+// Prevent duplicate managers
+if (instance_number(object_index) > 1) {
+    instance_destroy();
+    exit;
+}
+persistent = true;
+
+minigame_return_room = -1;
+minigame_result = undefined;
+
 // Random seed
 randomize();
 
@@ -230,8 +240,7 @@ play_game_sound = function(_sound, _loop, _volume) {
 
 minor_events = [
 
-    {
-        id: "rain",
+    {	id: "rain",
         type: "minor",
         title: lang("MINOR_RAIN_TEXT"),
         description: lang("MINOR_RAIN_DESCRIPTION"),
@@ -249,8 +258,7 @@ minor_events = [
         sound: "sfx_negative"
     },
 
-    {
-        id: "mosquito",
+    {	id: "mosquito",
         type: "minor",
         title: lang("MINOR_MOSQUITO_TEXT"),
         description: lang("MINOR_MOSQUITO_DESCRIPTION"),
@@ -267,8 +275,7 @@ minor_events = [
         sound: "sfx_negative"
     },
 
-    {
-        id: "tree",
+    {	id: "tree",
         type: "minor",
         title: lang("MINOR_TREE_TEXT"),
         description: lang("MINOR_TREE_DESCRIPTION"),
@@ -287,8 +294,7 @@ minor_events = [
         sound: "sfx_negative"
     },
 
-    {
-        id: "find_supplies",
+    {	id: "find_supplies",
         type: "minor",
         title: lang("MINOR_FIND_SUPPLIES_TEXT"),
         description: lang("MINOR_FIND_SUPPLIES_DESCRIPTION"),
@@ -306,8 +312,7 @@ minor_events = [
         sound: "sfx_positive"
     },
 
-    {
-        id: "murky_water",
+    {	id: "murky_water",
         type: "minor",
         title: lang("MINOR_MURKY_WATER_TEXT"),
         description: lang("MINOR_MURKY_WATER_DESCRIPTION"),
@@ -324,8 +329,7 @@ minor_events = [
         sound: "sfx_negative"
     },
 
-    {
-        id: "vegetation",
+    {	id: "vegetation",
         type: "minor",
         title: lang("MINOR_VEGETATION_TEXT"),
         description: lang("MINOR_VEGETATION_DESCRIPTION"),
@@ -342,8 +346,7 @@ minor_events = [
         sound: "sfx_positive"
     },
 
-    {
-        id: "rain_catch",
+    {	id: "rain_catch",
         type: "minor",
         title: lang("MINOR_RAIN_CATCH_TEXT"),
         description: lang("MINOR_RAIN_CATCH_DESCRIPTION"),
@@ -360,8 +363,7 @@ minor_events = [
         sound: "sfx_positive"
     },
 
-    {
-        id: "woodpile",
+    {	id: "woodpile",
         type: "minor",
         title: lang("MINOR_WOODPILE_TEXT"),
         description: lang("MINOR_WOODPILE_DESCRIPTION"),
@@ -378,8 +380,7 @@ minor_events = [
         sound: "sfx_positive"
     },
 
-    {
-        id: "loose_cargo",
+    {	id: "loose_cargo",
         type: "minor",
         title: lang("MINOR_LOOSE_CARGO_TEXT"),
         description: lang("MINOR_LOOSE_CARGO_DESCRIPTION"),
@@ -397,8 +398,7 @@ minor_events = [
         sound: "sfx_negative"
     },
 
-    {
-        id: "trackside_cache",
+    {	id: "trackside_cache",
         type: "minor",
         title: lang("MINOR_TRACKSIDE_CACHE_TEXT"),
         description: lang("MINOR_TRACKSIDE_CACHE_DESCRIPTION"),
@@ -416,8 +416,7 @@ minor_events = [
         sound: "sfx_positive"
     },
 
-    {
-        id: "food_shortage",
+    {	id: "food_shortage",
         type: "minor",
         title: lang("MINOR_FOOD_SHORTAGE_TEXT"),
         description: lang("MINOR_FOOD_SHORTAGE_DESCRIPTION"),
@@ -432,8 +431,7 @@ minor_events = [
         sound: "sfx_negative"
     },
 
-    {
-        id: "water_shortage",
+    {	id: "water_shortage",
         type: "minor",
         title: lang("MINOR_WATER_SHORTAGE_TEXT"),
         description: lang("MINOR_WATER_SHORTAGE_DESCRIPTION"),
@@ -448,8 +446,7 @@ minor_events = [
         sound: "sfx_negative"
     },
 
-    {
-        id: "provision_crate",
+    {	id: "provision_crate",
         type: "minor",
         title: lang("MINOR_PROVISION_CRATE_TEXT"),
         description: lang("MINOR_PROVISION_CRATE_DESCRIPTION"),
@@ -467,8 +464,7 @@ minor_events = [
         sound: "sfx_positive"
     },
 
-    {
-        id: "leaking_cask",
+    {	id: "leaking_cask",
         type: "minor",
         title: lang("MINOR_LEAKING_CASK_TEXT"),
         description: lang("MINOR_LEAKING_CASK_DESCRIPTION"),
@@ -486,15 +482,13 @@ minor_events = [
     }
 ];
 
-
 // ============================================================
 // MAJOR EVENTS
 // ============================================================
 
 major_events = [
 
-    {
-        id: "broken_engine",
+    {	id: "broken_engine",
         title: lang("MAJOR_BROKEN_ENGINE_TEXT"),
         type: "major",
         description: lang("MAJOR_BROKEN_ENGINE_DESCRIPTION"),
@@ -507,8 +501,7 @@ major_events = [
         forbidden_flags: ["seen_broken_engine"],
         sound: "sfx_negative",
         choices: [
-            {
-                text: lang("MAJOR_BROKEN_ENGINE_CHOICE_1_TEXT"),
+            {	text: lang("MAJOR_BROKEN_ENGINE_CHOICE_1_TEXT"),
                 min_resources: {tools: 2},
                 max_resources: {},
                 min_progress: 0,
@@ -516,9 +509,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_BROKEN_ENGINE_CHOICE_1_OUTCOME_1"),
                         weight: 100,
-                        description: lang("MAJOR_BROKEN_ENGINE_CHOICE_1_OUTCOME_1"),
                         effects: [
                             {resource: "tools", amount: -2}
                         ],
@@ -527,8 +519,7 @@ major_events = [
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_BROKEN_ENGINE_CHOICE_2_TEXT"),
+            {	text: lang("MAJOR_BROKEN_ENGINE_CHOICE_2_TEXT"),
                 min_resources: {tools: 1},
                 max_resources: {},
                 min_progress: 0,
@@ -536,9 +527,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
-                        weight: 60,
-                        description: lang("MAJOR_BROKEN_ENGINE_CHOICE_2_OUTCOME_1"),
+                    {	description: lang("MAJOR_BROKEN_ENGINE_CHOICE_2_OUTCOME_1"),
+						weight: 60,
                         effects: [
                             {resource: "tools", amount: -1},
                             {resource: "train_health", amount: -5}
@@ -546,9 +536,8 @@ major_events = [
                         set_flag: "seen_broken_engine",
                         sound: "sfx_positive"
                     },
-                    {
+                    {	description: lang("MAJOR_BROKEN_ENGINE_CHOICE_2_OUTCOME_2"),
                         weight: 40,
-                        description: lang("MAJOR_BROKEN_ENGINE_CHOICE_2_OUTCOME_2"),
                         effects: [
                             {resource: "tools", amount: -1},
                             {resource: "train_health", amount: -15}
@@ -561,8 +550,7 @@ major_events = [
         ]
     },
 
-    {
-        id: "embankment",
+    {	id: "embankment",
         type: "major",
         title: lang("MAJOR_EMBANKMENT_TEXT"),
         description: lang("MAJOR_EMBANKMENT_DESCRIPTION"),
@@ -574,8 +562,7 @@ major_events = [
         forbidden_flags: ["seen_embankment"],
         sound: "sfx_negative",
         choices: [
-            {
-                text: lang("MAJOR_EMBANKMENT_CHOICE_1_TEXT"),
+            {	text: lang("MAJOR_EMBANKMENT_CHOICE_1_TEXT"),
                 min_resources: {tools: 2},
                 max_resources: {},
                 min_progress: 0,
@@ -583,18 +570,16 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_EMBANKMENT_CHOICE_1_OUTCOME_1"),
                         weight: 75,
-                        description: lang("MAJOR_EMBANKMENT_CHOICE_1_OUTCOME_1"),
                         effects: [
                             {resource: "tools", amount: -2}
                         ],
                         set_flag: "seen_embankment",
                         sound: "sfx_positive"
                     },
-                    {
+                    {	description: lang("MAJOR_EMBANKMENT_CHOICE_1_OUTCOME_2"),
                         weight: 25,
-                        description: lang("MAJOR_EMBANKMENT_CHOICE_1_OUTCOME_2"),
                         effects: [
                             {resource: "tools", amount: -2},
                             {resource: "crew_health", amount: -5}
@@ -604,8 +589,7 @@ major_events = [
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_EMBANKMENT_CHOICE_2_TEXT"),
+            {	text: lang("MAJOR_EMBANKMENT_CHOICE_2_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -613,18 +597,16 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_EMBANKMENT_CHOICE_2_OUTCOME_1"),
                         weight: 65,
-                        description: lang("MAJOR_EMBANKMENT_CHOICE_2_OUTCOME_1"),
                         effects: [
                             {resource: "fuel", amount: -2}
                         ],
                         set_flag: "seen_embankment",
                         sound: "sfx_positive"
                     },
-                    {
+                    {	description: lang("MAJOR_EMBANKMENT_CHOICE_2_OUTCOME_2"),
                         weight: 35,
-                        description: lang("MAJOR_EMBANKMENT_CHOICE_2_OUTCOME_2"),
                         effects: [
                             {resource: "tools", amount: -2},
                             {resource: "train_health", amount: -20}
@@ -634,8 +616,7 @@ major_events = [
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_EMBANKMENT_CHOICE_3_TEXT"),
+            {	text: lang("MAJOR_EMBANKMENT_CHOICE_3_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -643,9 +624,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_EMBANKMENT_CHOICE_3_OUTCOME_1"),
                         weight: 100,
-                        description: lang("MAJOR_EMBANKMENT_CHOICE_3_OUTCOME_1"),
                         effects: [
                             {resource: "food", amount: -5}
                         ],
@@ -657,8 +637,7 @@ major_events = [
         ]
     },
 
-    {
-        id: "fever",
+    {	id: "fever",
         type: "major",
         title: lang("MAJOR_FEVER_TEXT"),
         description: lang("MAJOR_FEVER_DESCRIPTION"),
@@ -670,8 +649,7 @@ major_events = [
         forbidden_flags: ["seen_fever"],
         sound: "sfx_negative",
         choices: [
-            {
-                text: lang("MAJOR_FEVER_CHOICE_1_TEXT"),
+            {	text: lang("MAJOR_FEVER_CHOICE_1_TEXT"),
                 min_resources: {medicine: 2},
                 max_resources: {},
                 min_progress: 0,
@@ -679,9 +657,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_FEVER_CHOICE_1_OUTCOME_1"),
                         weight: 100,
-                        description: lang("MAJOR_FEVER_CHOICE_1_OUTCOME_1"),
                         effects: [
                             {resource: "medicine", amount: -2},
                             {resource: "crew_health", amount: 10}
@@ -691,8 +668,7 @@ major_events = [
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_FEVER_CHOICE_2_TEXT"),
+            {	text: lang("MAJOR_FEVER_CHOICE_2_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -700,9 +676,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_FEVER_CHOICE_2_OUTCOME_1"),
                         weight: 100,
-                        description: lang("MAJOR_FEVER_CHOICE_2_OUTCOME_1"),
                         effects: [
                             {resource: "crew_health", amount: -20}
                         ],
@@ -711,8 +686,7 @@ major_events = [
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_FEVER_CHOICE_3_TEXT"),
+            {	text: lang("MAJOR_FEVER_CHOICE_3_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -720,9 +694,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_FEVER_CHOICE_3_OUTCOME_1"),
                         weight: 100,
-                        description: lang("MAJOR_FEVER_CHOICE_3_OUTCOME_1"),
                         effects: [
                             {resource: "food", amount: -3},
                             {resource: "crew_health", amount: 5}
@@ -735,8 +708,7 @@ major_events = [
         ]
     },
 
-    {
-        id: "riverbank",
+    {	id: "riverbank",
         type: "major",
         title: lang("MAJOR_RIVERBANK_TEXT"),
         description: lang("MAJOR_RIVERBANK_DESCRIPTION"),
@@ -748,8 +720,7 @@ major_events = [
         forbidden_flags: ["seen_riverbank"],
         sound: "sfx_positive",
         choices: [
-            {
-                text: lang("MAJOR_RIVERBANK_CHOICE_1_TEXT"),
+            {	text: lang("MAJOR_RIVERBANK_CHOICE_1_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -757,17 +728,15 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_RIVERBANK_CHOICE_1_OUTCOME_1"),
                         weight: 100,
-                        description: lang("MAJOR_RIVERBANK_CHOICE_1_OUTCOME_1"),
                         effects: [],
                         set_flag: ["marked_old_trail", "seen_riverbank"],
                         sound: "sfx_positive"
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_RIVERBANK_CHOICE_2_TEXT"),
+            {	text: lang("MAJOR_RIVERBANK_CHOICE_2_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -775,9 +744,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_RIVERBANK_CHOICE_2_OUTCOME_1"),
                         weight: 100,
-                        description: lang("MAJOR_RIVERBANK_CHOICE_2_OUTCOME_1"),
                         effects: [],
                         set_flag: "seen_riverbank",
                         sound: "sfx_positive"
@@ -787,8 +755,7 @@ major_events = [
         ]
     },
 
-    {
-        id: "roaring",
+    {	id: "roaring",
         type: "major",
         title: lang("MAJOR_ROARING_TEXT"),
         description: lang("MAJOR_ROARING_DESCRIPTION"),
@@ -800,8 +767,7 @@ major_events = [
         forbidden_flags: ["seen_roaring"],
         sound: "sfx_negative",
         choices: [
-            {
-                text: lang("MAJOR_ROARING_CHOICE_1_TEXT"),
+            {	text: lang("MAJOR_ROARING_CHOICE_1_TEXT"),
                 min_resources: {tools: 1},
                 max_resources: {},
                 min_progress: 0,
@@ -809,9 +775,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_ROARING_CHOICE_1_OUTCOME_1"),
                         weight: 100,
-                        description: lang("MAJOR_ROARING_CHOICE_1_OUTCOME_1"),
                         effects: [
                             {resource: "tools", amount: -2}
                         ],
@@ -820,8 +785,7 @@ major_events = [
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_ROARING_CHOICE_2_TEXT"),
+            {	text: lang("MAJOR_ROARING_CHOICE_2_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -829,16 +793,14 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_ROARING_CHOICE_2_OUTCOME_1"),
                         weight: 60,
-                        description: lang("MAJOR_ROARING_CHOICE_2_OUTCOME_1"),
                         effects: [],
                         set_flag: ["seen_madeira", "seen_roaring"],
                         sound: "sfx_positive"
                     },
-                    {
+                    {	description: lang("MAJOR_ROARING_CHOICE_2_OUTCOME_2"),
                         weight: 40,
-                        description: lang("MAJOR_ROARING_CHOICE_2_OUTCOME_2"),
                         effects: [
                             {resource: "food", amount: -3},
                             {resource: "water", amount: -2},
@@ -852,8 +814,7 @@ major_events = [
         ]
     },
 
-    {
-        id: "old_camp",
+    {   id: "old_camp",
         type: "major",
         title: lang("MAJOR_OLD_CAMP_TEXT"),
         description: lang("MAJOR_OLD_CAMP_DESCRIPTION"),
@@ -865,8 +826,7 @@ major_events = [
         forbidden_flags: ["found_supply_camp", "seen_old_camp"],
         sound: "sfx_positive",
         choices: [
-            {
-                text: lang("MAJOR_OLD_CAMP_CHOICE_1_TEXT"),
+            {	text: lang("MAJOR_OLD_CAMP_CHOICE_1_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -874,9 +834,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_OLD_CAMP_CHOICE_1_OUTCOME_1"),
                         weight: 65,
-                        description: lang("MAJOR_OLD_CAMP_CHOICE_1_OUTCOME_1"),
                         effects: [
                             {resource: "food", amount: 3},
                             {resource: "tools", amount: 2}
@@ -884,16 +843,14 @@ major_events = [
                         set_flag: ["found_supply_camp", "seen_old_camp"],
                         sound: "sfx_positive"
                     },
-                    {
+                    {	description: lang("MAJOR_OLD_CAMP_CHOICE_1_OUTCOME_2"),
                         weight: 25,
-                        description: lang("MAJOR_OLD_CAMP_CHOICE_1_OUTCOME_2"),
                         effects: [],
                         set_flag: "seen_old_camp",
                         sound: "sfx_negative"
                     },
-                    {
+                    {	description: lang("MAJOR_OLD_CAMP_CHOICE_1_OUTCOME_3"),
                         weight: 10,
-                        description: lang("MAJOR_OLD_CAMP_CHOICE_1_OUTCOME_3"),
                         effects: [
                             {resource: "crew_health", amount: -5}
                         ],
@@ -902,8 +859,7 @@ major_events = [
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_OLD_CAMP_CHOICE_2_TEXT"),
+            {	text: lang("MAJOR_OLD_CAMP_CHOICE_2_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -911,9 +867,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_OLD_CAMP_CHOICE_2_OUTCOME_1"),
                         weight: 100,
-                        description: lang("MAJOR_OLD_CAMP_CHOICE_2_OUTCOME_1"),
                         effects: [],
                         set_flag: "seen_old_camp",
                         sound: "sfx_positive"
@@ -923,8 +878,7 @@ major_events = [
         ]
     },
 
-    {
-        id: "river_bend",
+    {	id: "river_bend",
         type: "major",
         title: lang("MAJOR_RIVER_BEND_TEXT"),
         description: lang("MAJOR_RIVER_BEND_DESCRIPTION"),
@@ -936,8 +890,7 @@ major_events = [
         forbidden_flags: ["seen_river_bend"],
         sound: "sfx_positive",
         choices: [
-            {
-                text: lang("MAJOR_RIVER_BEND_CHOICE_1_TEXT"),
+            {	text: lang("MAJOR_RIVER_BEND_CHOICE_1_TEXT"),
                 min_resources: {fuel: 1},
                 max_resources: {},
                 min_progress: 0,
@@ -945,9 +898,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_RIVER_BEND_CHOICE_1_OUTCOME_1"),
                         weight: 100,
-                        description: lang("MAJOR_RIVER_BEND_CHOICE_1_OUTCOME_1"),
                         effects: [
                             {resource: "fuel", amount: -1},
                             {resource: "water", amount: 6}
@@ -957,8 +909,7 @@ major_events = [
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_RIVER_BEND_CHOICE_2_TEXT"),
+            {	text: lang("MAJOR_RIVER_BEND_CHOICE_2_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -966,18 +917,16 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_RIVER_BEND_CHOICE_2_OUTCOME_1"),
                         weight: 70,
-                        description: lang("MAJOR_RIVER_BEND_CHOICE_2_OUTCOME_1"),
                         effects: [
                             {resource: "water", amount: 6}
                         ],
                         set_flag: ["seen_madeira", "seen_river_bend"],
                         sound: "sfx_positive"
                     },
-                    {
+                    {	description: lang("MAJOR_RIVER_BEND_CHOICE_2_OUTCOME_2"),
                         weight: 30,
-                        description: lang("MAJOR_RIVER_BEND_CHOICE_2_OUTCOME_2"),
                         effects: [
                             {resource: "water", amount: 2},
                             {resource: "crew_health", amount: -15}
@@ -987,8 +936,7 @@ major_events = [
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_RIVER_BEND_CHOICE_3_TEXT"),
+            {	text: lang("MAJOR_RIVER_BEND_CHOICE_3_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -996,9 +944,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_RIVER_BEND_CHOICE_3_OUTCOME_1"),
                         weight: 100,
-                        description: lang("MAJOR_RIVER_BEND_CHOICE_3_OUTCOME_1"),
                         effects: [],
                         set_flag: ["seen_madeira", "seen_river_bend"],
                         sound: "sfx_positive"
@@ -1008,8 +955,7 @@ major_events = [
         ]
     },
 
-    {
-        id: "derelict_loco",
+    {	id: "derelict_loco",
         type: "major",
         title: lang("MAJOR_DERELICT_LOCO_TEXT"),
         description: lang("MAJOR_DERELICT_LOCO_DESCRIPTION"),
@@ -1021,8 +967,7 @@ major_events = [
         forbidden_flags: ["seen_derelict_loco"],
         sound: "sfx_positive",
         choices: [
-            {
-                text: lang("MAJOR_DERELICT_LOCO_CHOICE_1_TEXT"),
+            {	text: lang("MAJOR_DERELICT_LOCO_CHOICE_1_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -1030,27 +975,24 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_DERELICT_LOCO_CHOICE_1_OUTCOME_1"),
                         weight: 60,
-                        description: lang("MAJOR_DERELICT_LOCO_CHOICE_1_OUTCOME_1"),
                         effects: [
                             {resource: "fuel", amount: 8}
                         ],
                         set_flag: ["salvaged_wreck", "seen_derelict_loco"],
                         sound: "sfx_positive"
                     },
-                    {
+                    {	description: lang("MAJOR_DERELICT_LOCO_CHOICE_1_OUTCOME_2"),
                         weight: 25,
-                        description: lang("MAJOR_DERELICT_LOCO_CHOICE_1_OUTCOME_2"),
                         effects: [
                             {resource: "fuel", amount: 3}
                         ],
                         set_flag: ["salvaged_wreck", "seen_derelict_loco"],
                         sound: "sfx_positive"
                     },
-                    {
+                    {	description: lang("MAJOR_DERELICT_LOCO_CHOICE_1_OUTCOME_3"),
                         weight: 15,
-                        description: lang("MAJOR_DERELICT_LOCO_CHOICE_1_OUTCOME_3"),
                         effects: [
                             {resource: "fuel", amount: 2},
                             {resource: "crew_health", amount: -5}
@@ -1060,8 +1002,7 @@ major_events = [
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_DERELICT_LOCO_CHOICE_2_TEXT"),
+            {	text: lang("MAJOR_DERELICT_LOCO_CHOICE_2_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -1069,9 +1010,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_DERELICT_LOCO_CHOICE_2_OUTCOME_1"),
                         weight: 100,
-                        description: lang("MAJOR_DERELICT_LOCO_CHOICE_2_OUTCOME_1"),
                         effects: [],
                         set_flag: "seen_derelict_loco",
                         sound: "sfx_positive"
@@ -1081,8 +1021,7 @@ major_events = [
         ]
     },
 
-    {
-        id: "boiler_pressure",
+    {	id: "boiler_pressure",
         type: "major",
         title: lang("MAJOR_BOILER_PRESSURE_TEXT"),
         description: lang("MAJOR_BOILER_PRESSURE_DESCRIPTION"),
@@ -1094,8 +1033,7 @@ major_events = [
         forbidden_flags: ["seen_boiler_pressure"],
         sound: "sfx_negative",
         choices: [
-            {
-                text: lang("MAJOR_BOILER_PRESSURE_CHOICE_1_TEXT"),
+            {	text: lang("MAJOR_BOILER_PRESSURE_CHOICE_1_TEXT"),
                 min_resources: {fuel: 2},
                 max_resources: {},
                 min_progress: 0,
@@ -1103,9 +1041,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_BOILER_PRESSURE_CHOICE_1_OUTCOME_1"),
                         weight: 100,
-                        description: lang("MAJOR_BOILER_PRESSURE_CHOICE_1_OUTCOME_1"),
                         effects: [
                             {resource: "fuel", amount: -2}
                         ],
@@ -1114,8 +1051,7 @@ major_events = [
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_BOILER_PRESSURE_CHOICE_2_TEXT"),
+            {	text: lang("MAJOR_BOILER_PRESSURE_CHOICE_2_TEXT"),
                 min_resources: {tools: 1},
                 max_resources: {},
                 min_progress: 0,
@@ -1123,18 +1059,16 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_BOILER_PRESSURE_CHOICE_2_OUTCOME_1"),
                         weight: 80,
-                        description: lang("MAJOR_BOILER_PRESSURE_CHOICE_2_OUTCOME_1"),
                         effects: [
                             {resource: "tools", amount: -1}
                         ],
                         set_flag: "seen_boiler_pressure",
                         sound: "sfx_positive"
                     },
-                    {
+                    {	description: lang("MAJOR_BOILER_PRESSURE_CHOICE_2_OUTCOME_2"),
                         weight: 20,
-                        description: lang("MAJOR_BOILER_PRESSURE_CHOICE_2_OUTCOME_2"),
                         effects: [
                             {resource: "tools", amount: -1},
                             {resource: "train_health", amount: -20}
@@ -1144,8 +1078,7 @@ major_events = [
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_BOILER_PRESSURE_CHOICE_3_TEXT"),
+            {	text: lang("MAJOR_BOILER_PRESSURE_CHOICE_3_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -1153,18 +1086,16 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_BOILER_PRESSURE_CHOICE_3_OUTCOME_1"),
                         weight: 65,
-                        description: lang("MAJOR_BOILER_PRESSURE_CHOICE_3_OUTCOME_1"),
                         effects: [
                             {resource: "fuel", amount: -1}
                         ],
                         set_flag: "seen_boiler_pressure",
                         sound: "sfx_positive"
                     },
-                    {
+                    {	description: lang("MAJOR_BOILER_PRESSURE_CHOICE_3_OUTCOME_2"),
                         weight: 35,
-                        description: lang("MAJOR_BOILER_PRESSURE_CHOICE_3_OUTCOME_2"),
                         effects: [
                             {resource: "fuel", amount: -1},
                             {resource: "train_health", amount: -15}
@@ -1177,8 +1108,7 @@ major_events = [
         ]
     },
 
-    {
-        id: "track_washout",
+    {	id: "track_washout",
         type: "major",
         title: lang("MAJOR_TRACK_WASHOUT_TEXT"),
         description: lang("MAJOR_TRACK_WASHOUT_DESCRIPTION"),
@@ -1190,8 +1120,7 @@ major_events = [
         forbidden_flags: ["seen_track_washout"],
         sound: "sfx_negative",
         choices: [
-            {
-                text: lang("MAJOR_TRACK_WASHOUT_CHOICE_1_TEXT"),
+            {	text: lang("MAJOR_TRACK_WASHOUT_CHOICE_1_TEXT"),
                 min_resources: {tools: 2},
                 max_resources: {},
                 min_progress: 0,
@@ -1199,18 +1128,16 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_TRACK_WASHOUT_CHOICE_1_OUTCOME_1"),
                         weight: 80,
-                        description: lang("MAJOR_TRACK_WASHOUT_CHOICE_1_OUTCOME_1"),
                         effects: [
                             {resource: "tools", amount: -2}
                         ],
                         set_flag: "seen_track_washout",
                         sound: "sfx_positive"
                     },
-                    {
+                    {	description: lang("MAJOR_TRACK_WASHOUT_CHOICE_1_OUTCOME_2"),
                         weight: 20,
-                        description: lang("MAJOR_TRACK_WASHOUT_CHOICE_1_OUTCOME_2"),
                         effects: [
                             {resource: "tools", amount: -2},
                             {resource: "train_health", amount: -15}
@@ -1220,8 +1147,7 @@ major_events = [
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_TRACK_WASHOUT_CHOICE_2_TEXT"),
+            {	text: lang("MAJOR_TRACK_WASHOUT_CHOICE_2_TEXT"),
                 min_resources: {},
                 max_resources: {},
                 min_progress: 0,
@@ -1229,9 +1155,8 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_TRACK_WASHOUT_CHOICE_2_OUTCOME_1"),
                         weight: 100,
-                        description: lang("MAJOR_TRACK_WASHOUT_CHOICE_2_OUTCOME_1"),
                         effects: [
                             {resource: "food", amount: -2},
                             {resource: "water", amount: -1}
@@ -1241,8 +1166,7 @@ major_events = [
                     }
                 ]
             },
-            {
-                text: lang("MAJOR_TRACK_WASHOUT_CHOICE_3_TEXT"),
+            {	text: lang("MAJOR_TRACK_WASHOUT_CHOICE_3_TEXT"),
                 min_resources: {fuel: 2},
                 max_resources: {},
                 min_progress: 0,
@@ -1250,18 +1174,16 @@ major_events = [
                 forbidden_flags: [],
                 sound: "",
                 outcomes: [
-                    {
+                    {	description: lang("MAJOR_TRACK_WASHOUT_CHOICE_3_OUTCOME_1"),
                         weight: 65,
-                        description: lang("MAJOR_TRACK_WASHOUT_CHOICE_3_OUTCOME_1"),
                         effects: [
                             {resource: "fuel", amount: -2}
                         ],
                         set_flag: "seen_track_washout",
                         sound: "sfx_positive"
                     },
-                    {
+                    {	description: lang("MAJOR_TRACK_WASHOUT_CHOICE_3_OUTCOME_2"),
                         weight: 35,
-                        description: lang("MAJOR_TRACK_WASHOUT_CHOICE_3_OUTCOME_2"),
                         effects: [
                             {resource: "fuel", amount: -2},
                             {resource: "train_health", amount: -20}
@@ -1275,7 +1197,55 @@ major_events = [
     }
 ];
 
+// ============================================================
+// MINIGAMES
+// ============================================================
+	
+	minigames = [
+	    {	id: "valve_malfunctioning",
+        title: lang("MINIGAME_VALVE_TEXT"),
+        type: "minigame",
+        description: lang("MINIGAME_VALVE_DESCRIPTION"),
+        weight: 7,
+        min_progress: 3,
+        min_resources: {},
+        max_resources: {train_health: 50},
+        required_flags: [],
+        forbidden_flags: [],
+        sound: "sfx_negative",
+        choices: [
+            {	text: lang("MINIGAME_VALVE_CHOICE_1_TEXT"),
+                min_resources: {},
+                max_resources: {train_health: 50},
+                min_progress: 0,
+                required_flags: [],
+                forbidden_flags: [],
+                sound: "",
+                outcomes: [
+                    {	description: lang("MINIGAME_VALVE_CHOICE_1_OUTCOME_1"),
+                        weight: 100,
+                        effects: [
+							{resource: "train_health", amount: +25},
+                        ],
+                        set_flag: [],
+                        sound: "sfx_positive"
+                    },
+					{	description: lang("MINIGAME_VALVE_CHOICE_1_OUTCOME_2"),
+                        weight: 100,
+                        effects: [
+							{resource: "train_health", amount: -25},
+							{resource: "crew_health", amount: -15},
+                        ],
+                        set_flag: [],
+                        sound: "sfx_positive"
+                    }
+                ]
+            },
+        ]
+    },
 
+	]
+	
 // ============================================================
 // EVENT SOUND SYSTEM
 // ============================================================

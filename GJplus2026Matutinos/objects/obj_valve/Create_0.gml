@@ -1,10 +1,12 @@
-// Creates handle
-var _xHandle = x - 150
-var _yHandle = y + 150
+// Variables
+atRange = false;
+shake = false;
+shake_magnitude = 2.5;
 
-// Creates objects
-if (!instance_exists(obj_valve_handle)) {
-	instance_create_depth(_xHandle, _yHandle, - 100, obj_valve_handle)
-};
-	
-	
+orX = x
+orY = y
+
+_xval = 0;
+_yval = 0;
+
+depth = -1

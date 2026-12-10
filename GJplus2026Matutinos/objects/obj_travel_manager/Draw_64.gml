@@ -414,6 +414,10 @@ if (travel_state == "major_event" && !is_undefined(current_event)) {
     notification_y += box_h + 12;
 }
 
+// ============================================================
+// MINIGAME NOTIFICATION
+// ============================================================
+
 
 // ============================================================
 // EVENT RESULT NOTIFICATION

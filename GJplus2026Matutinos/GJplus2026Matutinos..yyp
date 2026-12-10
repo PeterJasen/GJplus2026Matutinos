@@ -33,7 +33,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.0.27",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"GJplus2026Matutinos.",
   "resources":[
@@ -41,6 +41,7 @@
     {"id":{"name":"fnt_ingame","path":"fonts/fnt_ingame/fnt_ingame.yy",},},
     {"id":{"name":"fnt_menu","path":"fonts/fnt_menu/fnt_menu.yy",},},
     {"id":{"name":"obj_hand","path":"objects/obj_hand/obj_hand.yy",},},
+    {"id":{"name":"obj_indicator","path":"objects/obj_indicator/obj_indicator.yy",},},
     {"id":{"name":"obj_minigames_manager","path":"objects/obj_minigames_manager/obj_minigames_manager.yy",},},
     {"id":{"name":"obj_train_visual","path":"objects/obj_train_visual/obj_train_visual.yy",},},
     {"id":{"name":"obj_travel_manager","path":"objects/obj_travel_manager/obj_travel_manager.yy",},},
@@ -51,6 +52,8 @@
     {"id":{"name":"scr_import_language","path":"scripts/scr_import_language/scr_import_language.yy",},},
     {"id":{"name":"scr_init_language","path":"scripts/scr_init_language/scr_init_language.yy",},},
     {"id":{"name":"scr_lang_language","path":"scripts/scr_lang_language/scr_lang_language.yy",},},
+    {"id":{"name":"scr_relerp","path":"scripts/scr_relerp/scr_relerp.yy",},},
+    {"id":{"name":"scr_unlerp","path":"scripts/scr_unlerp/scr_unlerp.yy",},},
     {"id":{"name":"sfx_howling","path":"sounds/sfx_howling/sfx_howling.yy",},},
     {"id":{"name":"sfx_loss","path":"sounds/sfx_loss/sfx_loss.yy",},},
     {"id":{"name":"sfx_mainmusic","path":"sounds/sfx_mainmusic/sfx_mainmusic.yy",},},
@@ -69,6 +72,8 @@
     {"id":{"name":"sprt_game_overr","path":"sprites/sprt_game_overr/sprt_game_overr.yy",},},
     {"id":{"name":"sprt_ground","path":"sprites/sprt_ground/sprt_ground.yy",},},
     {"id":{"name":"sprt_hand","path":"sprites/sprt_hand/sprt_hand.yy",},},
+    {"id":{"name":"sprt_indicator","path":"sprites/sprt_indicator/sprt_indicator.yy",},},
+    {"id":{"name":"sprt_objective","path":"sprites/sprt_objective/sprt_objective.yy",},},
     {"id":{"name":"sprt_sky","path":"sprites/sprt_sky/sprt_sky.yy",},},
     {"id":{"name":"sprt_small_tree_far","path":"sprites/sprt_small_tree_far/sprt_small_tree_far.yy",},},
     {"id":{"name":"sprt_trilho","path":"sprites/sprt_trilho/sprt_trilho.yy",},},
@@ -80,8 +85,8 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
-    {"roomId":{"name":"rm_engine_spin","path":"rooms/rm_engine_spin/rm_engine_spin.yy",},},
     {"roomId":{"name":"rm_main","path":"rooms/rm_main/rm_main.yy",},},
+    {"roomId":{"name":"rm_engine_spin","path":"rooms/rm_engine_spin/rm_engine_spin.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[
